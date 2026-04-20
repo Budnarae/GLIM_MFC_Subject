@@ -1,0 +1,25 @@
+#include <string>
+#include <vector>
+#include <limits>
+#include <algorithm>
+
+using namespace std;
+
+int solution(vector<vector<int>> dots) {
+    int answer = 0;
+    
+    int left = numeric_limits<int>::max();
+    int right = numeric_limits<int>::min();
+    int down = numeric_limits<int>::max();
+    int up = numeric_limits<int>::min();
+    
+    for (int i = 0; i < 4; i++)
+    {
+        left = min(left, dots[i][0]);
+        right = max(right, dots[i][0]);
+        down = min(down, dots[i][1]);
+        up = max(up, dots[i][1]);
+    }
+    
+    return (right - left) * (up - down);
+}
